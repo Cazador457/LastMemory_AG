@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class AltarSlot : MonoBehaviour
+{
+    [SerializeField] private InventoryUI Inventory;
+    [SerializeField] private Transform SpawnPoint;
+
+    [SerializeField] private Category RequiredCategory;
+
+    private GameObject CurrentObject;
+
+    public void PlaceItem(ItemData item)
+    {
+        if (item == null || CurrentObject != null)
+            return;
+
+        // Comprobar categoría
+        if (item.CurrentResource != RequiredCategory)
+            return;
+
+        if (item.Amount <= 0)
+            return;
+
+        // Colocar objeto
+        CurrentObject = Instantiate(
+            item.ModelPrefab,
+            SpawnPoint.position,
+            SpawnPoint.rotation
+        );
+
+        item.Amount--;
+
+        Inventory.RefreshUI();
+    }
+}
