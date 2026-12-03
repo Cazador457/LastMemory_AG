@@ -42,6 +42,20 @@ public class InventoryIcon : MonoBehaviour
         Inventory.RefreshUI();
         Debug.Log("InfoUpdate");
     }
+    public void UseItem()
+{
+    if (_item == null || _item.Amount <= 0)
+        return;
+
+    if (_item.CurrentResource == Category.Farm_Resources)
+    {
+        Farm();
+    }
+    else
+    {
+        Place();
+    }
+}
     public void Farm()
     {
         if (!Inventory.CanPlant || _item ==null)
@@ -65,4 +79,20 @@ public class InventoryIcon : MonoBehaviour
             Debug.Log("Plantando");
         }
     }
+    public void Place()
+{
+    if (_item == null || _item.Amount <= 0)
+        return;
+
+    if (Inventory.CurrentAltarSlot == null)
+        return;
+
+    if (Inventory.CurrentAltarSlot.PlaceItem(_item))
+    {
+        _IconAmount.text = _item.Amount.ToString();
+        Inventory.RefreshUI();
+
+        Debug.Log("Objeto colocado en el altar");
+    }
+}
 }
