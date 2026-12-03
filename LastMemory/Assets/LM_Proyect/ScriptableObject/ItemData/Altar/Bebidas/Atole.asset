@@ -15,8 +15,8 @@ MonoBehaviour:
   _id: Atole
   _tag: Atole
   _itemNum: 2
+  _CurrentResource: 0
   _amount: 0
   _icon: {fileID: 0}
   _description: 
-  _modelPrefab: {fileID: 0}
-  CurrentResource: 0
+  _modelPrefab: {fileID: 932694391648174432, guid: 0b06a9aa99b550043a74119dd2f301d7, type: 3}

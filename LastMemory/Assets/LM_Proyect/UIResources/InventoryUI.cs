@@ -52,4 +52,28 @@ public class InventoryUI : MonoBehaviour
         _amount.text = AltarItems[ItemSelect].Amount.ToString();
         _description.text = AltarItems[ItemSelect].Description;
     }
+    public bool AddItem(ItemData item, int quantity)
+    {
+        if (item == null || quantity <= 0)
+            return false;
+
+        // Buscar si el recurso ya existe en el inventario
+        foreach (ItemData inventoryItem in AltarItems)
+        {
+            if (inventoryItem == item)
+            {
+                inventoryItem.Amount += quantity;
+
+                if (AltarItems[ItemSelect] == inventoryItem)
+                    RefreshUI();
+
+                Debug.Log($"Se agregaron {quantity} unidades de {item.ID}");
+
+                return true;
+            }
+        }
+
+        Debug.LogWarning($"El objeto {item.ID} no existe en AltarItems");
+        return false;
+    }
 }

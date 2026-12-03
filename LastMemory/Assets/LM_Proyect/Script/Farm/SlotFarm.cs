@@ -7,33 +7,35 @@ public class SlotFarm : MonoBehaviour
     [SerializeField] private Transform _SpawnPoint;
     [SerializeField] private int _SlotNum;
     private GameObject _CurrentPlant;
+    private Plant _PlantComponent;
 
     public void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player"))
            return;
-        if (other.CompareTag("Player"))
-        {
-            Inventory.SlotTerrain = _SlotNum;
-            Inventory.CanPlant = true;
-            Debug.Log("Update SlotNum");
-        }
+        PlayerController player = other.GetComponent<PlayerController>();
+
+        if (player == null)
+            return;
+
+        player.SetCurrentSlot(this);
+
+        Inventory.SlotTerrain = _SlotNum;
+        Inventory.CanPlant = true;
     }
     public void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player"))
            return;
+        PlayerController player = other.GetComponent<PlayerController>();
+
+        if (player == null)
+            return;
+
+        player.RemoveCurrentSlot(this);
+
         if (Inventory.SlotTerrain == _SlotNum)
             Inventory.CanPlant = false;
-        
-    }
-    public void Harvest()
-    {
-        // Comprobar si existe una planta
-        if (_CurrentPlant == null || !_CurrentPlant.activeSelf)
-            return;
-        _CurrentPlant.SetActive(false);
-        _CurrentPlant = null;
     }
     public bool Planting(string Tag)
     {
@@ -45,10 +47,46 @@ public class SlotFarm : MonoBehaviour
             _SpawnPoint.position,
             _SpawnPoint.rotation
         );
-        return _CurrentPlant != null;
+        if (_CurrentPlant == null)
+            return false;
+
+        _PlantComponent = _CurrentPlant.GetComponent<Plant>();
+
+        return _PlantComponent != null;
     }
-    IEnumerator PlantGrowing()
+    public void Harvest()
     {
-        yield return new WaitForSeconds(2f);
+        if (_CurrentPlant == null || _PlantComponent == null)
+            return;
+
+        ItemData harvestedItem = _PlantComponent.Harvest();
+
+        if (harvestedItem == null)
+            return;
+
+        bool added = Inventory.AddItem(harvestedItem, 1);
+
+        if (!added)
+            return;
+
+        // Desactivar planta y liberar referencia
+        _CurrentPlant.SetActive(false);
+
+        _CurrentPlant = null;
+        _PlantComponent = null;
+    }
+    public void Interact()
+    {
+        if (_CurrentPlant == null || _PlantComponent == null)
+            return;
+
+        if (_PlantComponent.CanHarvest)
+        {
+            Harvest();
+        }
+        else
+        {
+            Debug.Log("La planta todavía está creciendo");
+        }
     }
 }

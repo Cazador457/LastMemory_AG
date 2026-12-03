@@ -5,35 +5,36 @@ using UnityEngine;
 public class Plant : MonoBehaviour
 {
     [SerializeField] private ItemData PlantData;
-    //[SerializeField] private SeedData Seed;
-    //[SerializeField] private GameObject[] PlantState;
-    //[SerializeField] private float[] GrowingTime;
+    [SerializeField] private float harvestState = 3.5f;
     public float growingTime = 0;
-    public float harvestState = 15.5f;
-    Coroutine GrowingTime;
-    void Start()
+    public bool CanHarvest => growingTime >= harvestState;
+    private void OnEnable()
     {
-        
+        growingTime = 0f;
     }
     void Update()
     {
-        //Growing();
+        Growing();
         Debug.Log($"{growingTime}");
     }
     public void Growing()
     {
-        if (growingTime <= harvestState)
-            growingTime += Time.deltaTime;
-        if (growingTime >= harvestState)
-            growingTime = harvestState;
-        Debug.Log("Cosechable");
-    }
-    public void Harvest()
-    {
+        if (CanHarvest)
+            return;
 
+        growingTime += Time.deltaTime;
+        growingTime = Mathf.Min(growingTime, harvestState);
+
+        if (CanHarvest)
+            Debug.Log("Planta lista para cosechar");
     }
-    IEnumerator GrowingState()
+    public ItemData Harvest()
     {
-        yield return new WaitForSeconds(2f);
+        if (!CanHarvest)
+            return null;
+
+        Debug.Log("Planta cosechada");
+
+        return PlantData;
     }
 }

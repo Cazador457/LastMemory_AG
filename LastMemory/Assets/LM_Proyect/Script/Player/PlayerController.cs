@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private CharacterController playerController;
     [SerializeField] private Transform Camera;
+    private SlotFarm CurrentSlot;
+
     public float speed = 5f;
     public float sprint = 7f;
     public float sensity = 200;
@@ -102,7 +104,10 @@ public class PlayerController : MonoBehaviour
 
     private void Interact()
     {
-        Debug.Log("Interactuando");
+        if (CurrentSlot == null)
+            return;
+
+        CurrentSlot.Interact();
     }
     private void Search()
     {
@@ -145,5 +150,15 @@ public class PlayerController : MonoBehaviour
             GetComponent<CharacterController>().enabled = true;
             health = 50f;
         }
+    }
+    public void SetCurrentSlot(SlotFarm slot)
+    {
+        CurrentSlot = slot;
+    }
+
+    public void RemoveCurrentSlot(SlotFarm slot)
+    {
+        if (CurrentSlot == slot)
+            CurrentSlot = null;
     }
 }
