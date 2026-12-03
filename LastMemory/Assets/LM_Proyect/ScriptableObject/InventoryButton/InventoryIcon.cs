@@ -43,19 +43,19 @@ public class InventoryIcon : MonoBehaviour
         Debug.Log("InfoUpdate");
     }
     public void UseItem()
-{
-    if (_item == null || _item.Amount <= 0)
-        return;
+    {
+        if (_item == null || _item.Amount <= 0)
+            return;
 
-    if (_item.CurrentResource == Category.Farm_Resources)
-    {
-        Farm();
+        if (_item.CurrentResource == Category.Farm_Resources)
+        {
+            Farm();
+        }
+        else
+        {
+            Place();
+        }
     }
-    else
-    {
-        Place();
-    }
-}
     public void Farm()
     {
         if (!Inventory.CanPlant || _item ==null)
@@ -80,19 +80,19 @@ public class InventoryIcon : MonoBehaviour
         }
     }
     public void Place()
-{
-    if (_item == null || _item.Amount <= 0)
-        return;
-
-    if (Inventory.CurrentAltarSlot == null)
-        return;
-
-    if (Inventory.CurrentAltarSlot.PlaceItem(_item))
     {
-        _IconAmount.text = _item.Amount.ToString();
-        Inventory.RefreshUI();
+        if (_item == null || _item.Amount <= 0)
+        return;
 
-        Debug.Log("Objeto colocado en el altar");
+        if (Inventory.CurrentAltarSlot == null)
+        return;
+
+        /*if (Inventory.CurrentAltarSlot.PlaceItem(_item))
+        {
+            _IconAmount.text = _item.Amount.ToString();
+            Inventory.RefreshUI();
+
+            Debug.Log("Objeto colocado en el altar");
+        }*/
     }
-}
 }

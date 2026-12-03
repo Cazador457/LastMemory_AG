@@ -16,6 +16,7 @@ public class InventoryUI : MonoBehaviour
     public int ItemSelect = 0;
     public GameObject[] FarmTerrain;
     public int SlotTerrain;
+    public int CurrentAltarSlot;
     public bool CanPlant = false;
 
     public void OnEnable()
