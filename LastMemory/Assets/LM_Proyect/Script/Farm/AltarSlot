@@ -9,27 +9,29 @@ public class AltarSlot : MonoBehaviour
 
     private GameObject CurrentObject;
 
-    public void PlaceItem(ItemData item)
-    {
-        if (item == null || CurrentObject != null)
-            return;
+    public bool PlaceItem(ItemData item)
+{
+    if (IsOccupied || item == null || item.Amount <= 0)
+        return false;
 
-        // Comprobar categoría
-        if (item.CurrentResource != RequiredCategory)
-            return;
+    if (item.CurrentResource != RequiredCategory)
+        return false;
 
-        if (item.Amount <= 0)
-            return;
+    if (item.ModelPrefab == null)
+        return false;
 
-        // Colocar objeto
-        CurrentObject = Instantiate(
-            item.ModelPrefab,
-            SpawnPoint.position,
-            SpawnPoint.rotation
-        );
+    CurrentObject = Instantiate(
+        item.ModelPrefab,
+        SpawnPoint.position,
+        SpawnPoint.rotation
+    );
 
-        item.Amount--;
+    if (CurrentObject == null)
+        return false;
 
-        Inventory.RefreshUI();
-    }
+    CurrentItem = item;
+    item.Amount--;
+
+    return true;
+}
 }
